@@ -4,7 +4,7 @@ The application was checked in Codex Cloud with Node.js 24.22.3, Next.js 16.5.3,
 
 ## Commands and evidence
 
-The final run passed lint, TypeScript and the production build. All 7 domain tests and all 6 browser tests passed. The measured mobile LCP was 736 ms and the dashboard interaction took 220 ms. Both met the specified targets.
+The final run passed lint, TypeScript and the production build. All 7 domain tests and all 7 browser tests passed. The measured mobile LCP was 808 ms and the dashboard interaction took 291 ms. Both met the specified targets.
 
 | Check | Command | Coverage |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ The final run passed lint, TypeScript and the production build. All 7 domain tes
 The BRK-100 acceptance path verifies 15 → 8 after issuing seven, 8 → 20 after receiving 12, and 20 → 28 after receiving the final eight. A 29-unit issue and a duplicate receipt are rejected. A five-unit transfer preserves combined stock. In the mobile purchasing scenario the browser made zero requests to other origins. The browser refresh tests confirmed that mutated state is replaced by the seed and the task workflow left local storage, session storage and cookies empty.
 
 The responsive suite visited all nine routes at 360, 390, 768, 1024 and 1440 CSS pixels and checked viewport overflow. Axe scanned the dashboard at 390 and 1440 pixels. The browser suite also checked keyboard focus, reduced-motion styles and tour controls. These checks are scoped to Chromium and do not constitute formal accessibility certification.
+
+The branding browser test verified that a personalised name and uploaded logo appeared in the header, dashboard, reports and a simulated purchase order. A refresh restored the Ironwood Components identity.
 
 ## Performance
 

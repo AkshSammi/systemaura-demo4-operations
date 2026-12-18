@@ -1,3 +1,4 @@
+import { DEFAULT_COMPANY_NAME } from "./company-name";
 import {
   addDays,
   dateKey,
@@ -314,7 +315,7 @@ export function seed(clock = new Date().toISOString()): State {
     seq: 1000,
     role: "Manager",
     actor: employees[0].id,
-    name: "Ironwood Components",
+    name: DEFAULT_COMPANY_NAME,
     industry: "Manufacturing",
     logo: "",
     tips: true,

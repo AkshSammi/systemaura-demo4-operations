@@ -1,4 +1,5 @@
 "use client";
+import { CompanyLogo } from "./company";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -863,8 +864,11 @@ export function Purchasing() {
           close={() => setAction(null)}
         >
           <div id="print-order">
-            <h3>
-              {s.name} · {selected.order}
+            <h3 className="company-identity">
+              <CompanyLogo logo={s.logo} size={26} />
+              <span>
+                {s.name} · {selected.order}
+              </span>
             </h3>
             <p>
               <strong>DEMO — Not sent.</strong>

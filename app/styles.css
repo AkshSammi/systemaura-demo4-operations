@@ -1715,9 +1715,12 @@ input[type="checkbox"] {
     min-height: 43px;
   }
 }
-@media (max-width: 390px) {
+@media (max-width: 479px) {
   .brand strong {
-    font-size: 21px;
+    font-size: 19px;
+  }
+  .brand small {
+    line-height: 1.25;
   }
   .brand-mark {
     width: 34px;
@@ -1737,6 +1740,8 @@ input[type="checkbox"] {
   .tour-button {
     min-width: 42px;
   }
+}
+@media (max-width: 390px) {
   .mini-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
@@ -2014,4 +2019,34 @@ input[type="checkbox"] {
 }
 .shell-main.touring {
   padding-bottom: calc(315px + env(safe-area-inset-bottom));
+}
+
+.brand,
+.brand-copy {
+  min-width: 0;
+}
+.brand-mark,
+.header-actions {
+  flex-shrink: 0;
+}
+.brand strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.company-logo {
+  flex: none;
+  object-fit: contain;
+}
+.company-identity,
+.logo-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-preview {
+  justify-content: center;
+  color: var(--plum);
 }

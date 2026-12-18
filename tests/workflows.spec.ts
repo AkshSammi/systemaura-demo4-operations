@@ -343,3 +343,63 @@ test("responsive routes, keyboard, WCAG axe scan and screenshots", async ({
     p.getByRole("link", { name: "Contact Systemaura" }),
   ).toHaveAttribute("href", "https://systemaura.com.au/");
 });
+
+test("business identity follows personalisation and resets on refresh", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  const header = p.getByRole("banner");
+  await expect(header.getByText("Ironwood Components")).toBeVisible();
+  await expect(
+    header.getByText("Powered by Systemaura Solutions"),
+  ).toBeVisible();
+  await expect(header.locator("svg.company-logo")).toBeVisible();
+  await expect(p.locator(".hero-symbol .company-logo")).toBeVisible();
+
+  await nav(p, "Settings");
+  await expect(p.getByLabel("Fictional business name")).toHaveValue(
+    "Ironwood Components",
+  );
+  const preview = p.getByRole("img", { name: "Fictional logo preview" });
+  await expect(preview.locator("svg.company-logo")).toBeVisible();
+  await p.getByLabel("Fictional business name").fill("Banksia Works");
+  await p.getByLabel("Local logo", { exact: false }).setInputFiles({
+    name: "banksia.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGOIVrUEAAGYALpGN2NdAAAAAElFTkSuQmCC",
+      "base64",
+    ),
+  });
+  await expect(preview.locator("img.company-logo")).toBeVisible();
+  await button(p, "Save profile").click();
+  await expect(header.getByText("Banksia Works")).toBeVisible();
+  await expect(header.locator("img.company-logo")).toHaveAttribute(
+    "src",
+    /^data:image\/png/,
+  );
+
+  await nav(p, "Overview");
+  await expect(p.locator(".hero").getByText("Banksia Works")).toBeVisible();
+  await expect(p.locator(".hero-symbol img.company-logo")).toBeVisible();
+
+  await nav(p, "Reports");
+  const reportBrand = p.locator(".page-title .company-identity");
+  await expect(reportBrand).toContainText("Banksia Works");
+  await expect(reportBrand.locator("img.company-logo")).toBeVisible();
+
+  await nav(p, "Purchasing");
+  await button(p, "Orders").click();
+  await button(p, "PO-103").click();
+  await button(p, "Purchase order document").click();
+  const orderBrand = dialog(p).locator("#print-order .company-identity");
+  await expect(orderBrand).toContainText("Banksia Works");
+  await expect(orderBrand.locator("img.company-logo")).toBeVisible();
+
+  await p.reload();
+  await expect(header.getByText("Ironwood Components")).toBeVisible();
+  await expect(header.locator("svg.company-logo")).toBeVisible();
+  await nav(p, "Reports");
+  await expect(reportBrand).toContainText("Ironwood Components");
+  await expect(reportBrand.locator("svg.company-logo")).toBeVisible();
+});
