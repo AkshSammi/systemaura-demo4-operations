@@ -1,0 +1,11 @@
+{
+  "browser": "Chromium",
+  "viewport": "Pixel 7 emulation, 393 × 727 CSS px",
+  "server": "Local production Next.js",
+  "cpuThrottle": 4,
+  "rttMs": 40,
+  "downloadKbps": 1600,
+  "uploadKbps": 750,
+  "lcpMs": 736,
+  "interactionMs": 220
+}
