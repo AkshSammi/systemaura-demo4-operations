@@ -4,7 +4,7 @@ import "@fontsource/dm-serif-display/400.css";
 import "./styles.css";
 import { Demo } from "../src/demo";
 export const metadata: Metadata = {
-  title: "Operations Hub | Systemaura Solutions",
+  title: "Ironwood Components | Operations Hub",
   description: "Explore the Ironwood Components operations demo.",
   robots: { index: false, follow: false },
 };

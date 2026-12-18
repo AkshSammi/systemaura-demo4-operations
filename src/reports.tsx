@@ -1,4 +1,5 @@
 "use client";
+import { CompanyLogo, SOFTWARE_PROVIDER } from "./company";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -493,7 +494,15 @@ export function Reports() {
     <>
       <PageTitle
         title="Reports & analytics"
-        description="Explore live operational records, automation and the session audit trail."
+        description={
+          <span className="company-identity">
+            <CompanyLogo logo={s.logo} size={18} />
+            <span>
+              {s.name} · Explore live operational records, automation and the
+              session audit trail.
+            </span>
+          </span>
+        }
         action={
           <Action
             onClick={() =>
@@ -839,24 +848,25 @@ export function Settings() {
                   onChange={(e) => void readLogo(e.target.files?.[0])}
                 />
               </Field>
-              {logo && (
-                <div className="actions">
-                  <span
-                    className="logo-preview"
-                    role="img"
-                    aria-label="Fictional logo preview"
-                    style={{ backgroundImage: `url("${logo}")` }}
-                  />
+              <div className="actions">
+                <span
+                  className="logo-preview"
+                  role="img"
+                  aria-label="Fictional logo preview"
+                >
+                  <CompanyLogo logo={logo} size={44} />
+                </span>
+                {logo && (
                   <Action
                     onClick={() => {
                       setLogo("");
                       setDirty(true);
                     }}
                   >
-                    Remove logo
+                    Restore default logo
                   </Action>
-                </div>
-              )}
+                )}
+              </div>
               <label className="check-inline">
                 <input type="checkbox" name="tips" defaultChecked={s.tips} />{" "}
                 Show optional business guidance
@@ -878,9 +888,13 @@ export function Settings() {
               </div>
             </form>
           ) : (
-            <p className="profile-form">
-              Switch to Manager View to edit the business profile.
-            </p>
+            <div className="profile-form">
+              <div className="company-identity">
+                <CompanyLogo logo={s.logo} size={23} />
+                <strong>{s.name}</strong>
+              </div>
+              <p>Switch to Manager View to edit the business profile.</p>
+            </div>
           )}
         </Panel>
         <div className="settings-side">
@@ -910,7 +924,7 @@ export function Settings() {
             </div>
           </Panel>
           <Panel
-            title="Systemaura demos"
+            title="Software provider"
             subtitle="Demo 4 · Operations & Employee Management"
           >
             <div className="setting-action">
@@ -920,7 +934,7 @@ export function Settings() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Visit Systemaura <ArrowUpRight size={15} />
+                Contact {SOFTWARE_PROVIDER} <ArrowUpRight size={15} />
               </a>
             </div>
           </Panel>

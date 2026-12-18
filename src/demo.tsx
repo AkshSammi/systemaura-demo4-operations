@@ -12,7 +12,6 @@ import {
   ClipboardCheck,
   Factory,
   House,
-  Layers3,
   ListTodo,
   Menu,
   Package,
@@ -28,6 +27,11 @@ import { Context } from "./context";
 import { Action, Badge, Modal, Select, option } from "./ui";
 import { Dashboard } from "./overview";
 import { Hero } from "./hero";
+import {
+  CompanyLogo,
+  DEFAULT_COMPANY_NAME,
+  SOFTWARE_PROVIDER,
+} from "./company";
 import { loadTheme, track } from "./integrations";
 
 const nav = [
@@ -69,7 +73,7 @@ export function Demo() {
   const [role, setRole] = useState(false);
   const [reset, setReset] = useState(false);
   const [step, setStep] = useState<number | null>(null);
-  const [brand, setBrand] = useState("Systemaura");
+  const [brand, setBrand] = useState(SOFTWARE_PROVIDER);
   const router = useRouter();
   const path = usePathname();
   useEffect(() => {
@@ -126,6 +130,7 @@ export function Demo() {
   const View = pages[path];
   const activePath = path === "/checklists" ? "/tasks" : path;
   const roleLabel = s?.role ?? "Manager";
+  const companyName = s?.name ?? DEFAULT_COMPANY_NAME;
   return (
     <Context.Provider
       value={
@@ -151,17 +156,14 @@ export function Demo() {
           <button
             className="brand"
             onClick={() => go("/")}
-            aria-label="Systemaura overview"
+            aria-label={companyName + " overview"}
           >
             <span className="brand-mark">
-              <Layers3 size={23} />
+              <CompanyLogo logo={s?.logo} />
             </span>
-            <span>
-              <strong>
-                {brand}
-                <b>.</b>
-              </strong>
-              <small>S O L U T I O N S</small>
+            <span className="brand-copy">
+              <strong>{companyName}</strong>
+              <small>Powered by {brand}</small>
             </span>
           </button>
           <div className="header-context">

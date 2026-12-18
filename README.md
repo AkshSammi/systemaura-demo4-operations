@@ -55,7 +55,9 @@ Refresh, a new tab or a new session creates fresh fictional data. Internal navig
 
 ## Optional integrations
 
-Branding defaults to the built-in Systemaura identity. To configure a verified source, set `NEXT_PUBLIC_BRAND_MANIFEST_URL` to an HTTPS endpoint that permits the demo origin via CORS and returns JSON of this form.
+The fictional business defaults to Ironwood Components and its built-in logo. Changes saved in **Settings → Business profile** update the header, dashboard, reports and simulated purchase orders for the current tab. Refreshing or resetting restores the original name and logo.
+
+Systemaura Solutions is credited as the software provider. To configure a verified provider theme source, set `NEXT_PUBLIC_BRAND_MANIFEST_URL` to an HTTPS endpoint that permits the demo origin via CORS and returns JSON of this form.
 
 ```json
 {"version":1,"name":"Systemaura","accent":"#653866"}
